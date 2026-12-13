@@ -1,0 +1,32 @@
+:root {
+  --bg: #f7f9fc;
+  --text: #14213d;
+  --accent: #1d4ed8;
+  --terminal: #101b30;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+}
+
+h1 {
+  font: 700 2rem/1.2 "JetBrains Mono", monospace;
+}
+
+.terminal {
+  padding: 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--terminal);
+  color: #dbe6ff;
+  white-space: pre-wrap;
+}

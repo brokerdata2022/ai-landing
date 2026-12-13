@@ -1,0 +1,23 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - npm-cache:/root/.npm
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      CHOKIDAR_USEPOLLING: "true"   # щоб зміни помічались і на Windows/macOS
+    command: npx --yes live-server@1.2.2 . --host=0.0.0.0 --port=8080 --no-browser
+
+  seo:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: node seo-check.js
+    profiles: ["tools"]
+
+volumes:
+  npm-cache:
