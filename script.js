@@ -1,9 +1,25 @@
-// Тимчасова форма: відкриває лист у поштовій програмі відвідувача
-document.getElementById('lead').addEventListener('submit', e => {
+// Форма заявки: надсилання на email через Web3Forms
+document.getElementById('lead').addEventListener('submit', async e => {
   e.preventDefault();
-  const d = new FormData(e.target);
-  const body = `Ім'я: ${d.get('name')}\nКонтакт: ${d.get('contact')}\nЗадача: ${d.get('task')}`;
-  location.href = `mailto:hello@example.com?subject=${encodeURIComponent('Заявка з сайту')}&body=${encodeURIComponent(body)}`;
+  const form = e.target;
+  const status = document.getElementById('status');
+  const button = form.querySelector('button');
+  const data = new FormData(form);
+  if (data.get('access_key') === 'YOUR_ACCESS_KEY') {
+    status.textContent = 'Форма ще не налаштована. Будь ласка, зателефонуйте нам.';
+    return;
+  }
+  button.disabled = true;
+  status.textContent = 'Надсилаємо…';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    status.textContent = 'Дякуємо! Заявку отримано.';
+  } catch {
+    status.textContent = 'Не вдалося надіслати. Спробуйте ще раз або зателефонуйте.';
+  }
+  button.disabled = false;
 });
 
 // Поява блоків під час прокручування

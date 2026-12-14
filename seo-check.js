@@ -11,6 +11,9 @@ const checks = [
   ['viewport', /name="viewport"/i.test(html)],
   ['рівно один H1', levels.filter(l => l === 1).length === 1],
   ['заголовки без пропуску рівнів', levels.every((l, i) => l <= (levels[i - 1] || 0) + 1)],
+  ['canonical', /rel="canonical"/i.test(html)],
+  ['JSON-LD читається', (() => { try { JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); return true; } catch { return false; } })()],
+  ['robots.txt і sitemap.xml', ['robots.txt', 'sitemap.xml'].every(f => require('fs').existsSync(f))],
   ['усі img мають alt', (html.match(/<img\b[^>]*>/gi) || []).every(t => /\salt=/.test(t))],
 ];
 
