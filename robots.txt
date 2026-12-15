@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brokerdata2022.github.io/ai-landing/sitemap.xml
+Sitemap: https://ai.brokerkh.net.ua/sitemap.xml

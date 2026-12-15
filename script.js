@@ -1,23 +1,24 @@
-// Форма заявки: надсилання на email через Web3Forms
+// Форма заявки: надсилання на email через FormSubmit (без ключа)
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/brokerdata2022@gmail.com';
 document.getElementById('lead').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
   const status = document.getElementById('status');
   const button = form.querySelector('button');
-  const data = new FormData(form);
-  if (data.get('access_key') === 'YOUR_ACCESS_KEY') {
-    status.textContent = 'Форма ще не налаштована. Будь ласка, зателефонуйте нам.';
-    return;
-  }
   button.disabled = true;
   status.textContent = 'Надсилаємо…';
   try {
-    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-    if (!res.ok) throw new Error(res.status);
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form)
+    });
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || res.status);
     form.reset();
-    status.textContent = 'Дякуємо! Заявку отримано.';
+    status.textContent = 'Дякуємо! Заявку отримано, ми зв’яжемося з вами.';
   } catch {
-    status.textContent = 'Не вдалося надіслати. Спробуйте ще раз або зателефонуйте.';
+    status.textContent = 'Не вдалося надіслати. Зателефонуйте нам: +38 (096) 751-36-49.';
   }
   button.disabled = false;
 });
